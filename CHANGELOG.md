@@ -1,3 +1,7 @@
+## [v1.1.1] - 2026-12-27
+
+- The app icon has a transparent background and is slightly larger
+
 ## [v1.1.0] - 2026-12-26
 
 - New **History** tab in Statistics: all logged exercises in one list, with adding, editing and deleting, a filter per exercise, and a graph of the last 12 weeks
