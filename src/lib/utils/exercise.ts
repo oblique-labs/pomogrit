@@ -35,7 +35,7 @@ export function parseClock(input: string): number | null {
 }
 
 /** "16 kg" in the app language, or "" without a weight. */
-export function formatWeight(kg: number | null): string {
+function formatWeight(kg: number | null): string {
   if (kg === null) return '';
   return new Intl.NumberFormat(getLocale(), {
     style: 'unit',
@@ -53,6 +53,32 @@ export function parseWeight(input: string): number | null | undefined {
   const text = input.trim().replace(',', '.');
   if (text === '') return null;
   return /^\d{1,3}(\.\d{1,2})?$/.test(text) ? Number(text) : undefined;
+}
+
+/** "12 × 16 kg", "16 kg", "12×", or "" without repetitions and weight. */
+export function formatLoad(e: { reps: number | null; weight_kg: number | null }): string {
+  if (e.reps === null) return formatWeight(e.weight_kg);
+  return e.weight_kg === null ? `${e.reps}×` : `${e.reps} × ${formatWeight(e.weight_kg)}`;
+}
+
+/** "Squats (12 × 16 kg)", or only the name without repetitions and weight. */
+export function nameWithLoad(e: {
+  name: string;
+  reps: number | null;
+  weight_kg: number | null;
+}): string {
+  const load = formatLoad(e);
+  return load ? `${e.name} (${load})` : e.name;
+}
+
+/** Repetitions as editable text. */
+export const repsText = (reps: number | null) => (reps === null ? '' : String(reps));
+
+/** Parse repetitions. Empty = null, invalid = undefined. */
+export function parseReps(input: string): number | null | undefined {
+  const text = input.trim();
+  if (text === '') return null;
+  return /^\d{1,3}$/.test(text) ? Number(text) : undefined;
 }
 
 /** Local calendar date for "YYYY-MM-DD" (avoids the UTC shift of `new Date(str)`). */
@@ -81,6 +107,10 @@ export function exerciseError(e: unknown): string {
       return m.exercise_err_running();
     case 'invalid_weight':
       return m.exercise_err_weight();
+    case 'note_too_long':
+      return m.exercise_err_note();
+    case 'invalid_reps':
+      return m.exercise_err_reps();
     case 'future_time':
       return m.exercise_err_future();
     case 'invalid_time':

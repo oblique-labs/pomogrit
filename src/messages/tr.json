@@ -168,7 +168,7 @@
   "exercise_cancel": "İptal",
   "exercise_delete_bout_confirm": "Bu kayıt silinsin mi?",
   "exercise_group_list": "Sıra ({n} egzersiz)",
-  "exercise_list_note": "Her molada bir egzersiz, yukarıdan aşağıya. Her pazartesi yeniden 1 numaradan başlar. Kg cinsinden ağırlık isteğe bağlıdır.",
+  "exercise_list_note": "Her molada bir egzersiz, yukarıdan aşağıya. Her pazartesi yeniden 1 numaradan başlar. Tekrar sayısı (×) ve kg cinsinden ağırlık isteğe bağlıdır.",
   "exercise_move_up": "Yukarı taşı",
   "exercise_move_down": "Aşağı taşı",
   "exercise_delete_confirm": "\"{name}\" sıradan çıkarılsın mı? Geçmişi korunur.",
@@ -204,5 +204,10 @@
   "exercise_err_future": "Başlangıç saati gelecekte.",
   "exercise_err_time": "Lütfen geçerli bir tarih ve saat girin.",
   "exercise_weight": "Ağırlık, kg (isteğe bağlı)",
-  "exercise_err_weight": "Lütfen 0 ile 999 kg arasında bir ağırlık girin."
+  "exercise_err_weight": "Lütfen 0 ile 999 kg arasında bir ağırlık girin.",
+  "exercise_reps": "Tekrar sayısı (isteğe bağlı)",
+  "exercise_err_reps": "Lütfen tekrar sayısı için 0 ile 999 arasında bir tam sayı girin.",
+  "exercise_note": "Not",
+  "exercise_note_placeholder": "Bu egzersizle ilgili talimatlar, düşünceler veya yorumlar. Yalnızca burada gösterilir.",
+  "exercise_err_note": "Not çok uzun (en fazla 2000 karakter)."
 }

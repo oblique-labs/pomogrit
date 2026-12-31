@@ -168,7 +168,7 @@
   "exercise_cancel": "キャンセル",
   "exercise_delete_bout_confirm": "この記録を削除しますか？",
   "exercise_group_list": "順番（{n} 種目）",
-  "exercise_list_note": "休憩ごとに上から順に1種目ずつ行います。毎週月曜日に1番から再開します。重量（kg）は任意です。",
+  "exercise_list_note": "休憩ごとに上から順に1種目ずつ行います。毎週月曜日に1番から再開します。回数(×)と重量(kg)は任意です。",
   "exercise_move_up": "上へ移動",
   "exercise_move_down": "下へ移動",
   "exercise_delete_confirm": "「{name}」を順番から外しますか？履歴は残ります。",
@@ -204,5 +204,10 @@
   "exercise_err_future": "開始時刻が未来になっています。",
   "exercise_err_time": "有効な日付と時刻を入力してください。",
   "exercise_weight": "重量（kg、任意）",
-  "exercise_err_weight": "0～999 kg の重量を入力してください。"
+  "exercise_err_weight": "0～999 kg の重量を入力してください。",
+  "exercise_reps": "回数(任意)",
+  "exercise_err_reps": "回数は0〜999の整数で入力してください。",
+  "exercise_note": "メモ",
+  "exercise_note_placeholder": "この種目の手順、気づき、コメント。ここにのみ表示されます。",
+  "exercise_err_note": "メモが長すぎます(最大2000文字)。"
 }

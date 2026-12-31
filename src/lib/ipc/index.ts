@@ -117,6 +117,14 @@ export const exerciseRename = (id: number, name: string) =>
 /** Set the weight used for an exercise; `null` removes it. */
 export const exerciseSetWeight = (id: number, weightKg: number | null) =>
   invoke<void>('exercise_set_weight', { id, weightKg });
+
+/** Set the repetitions of an exercise; `null` removes them. */
+export const exerciseSetReps = (id: number, reps: number | null) =>
+  invoke<void>('exercise_set_reps', { id, reps });
+
+/** Set the note of an exercise; an empty text removes it. */
+export const exerciseSetNote = (id: number, note: string) =>
+  invoke<void>('exercise_set_note', { id, note });
 export const exerciseDelete = (id: number) => invoke<void>('exercise_delete', { id });
 export const exerciseReorder = (ids: number[]) => invoke<void>('exercise_reorder', { ids });
 

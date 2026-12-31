@@ -168,7 +168,7 @@
   "exercise_cancel": "Cancel",
   "exercise_delete_bout_confirm": "Delete this entry?",
   "exercise_group_list": "Sequence ({n} exercises)",
-  "exercise_list_note": "One exercise per break, from top to bottom. Every Monday starts again at number 1. The weight in kg is optional.",
+  "exercise_list_note": "One exercise per break, from top to bottom. Every Monday starts again at number 1. Repetitions (×) and weight in kg are optional.",
   "exercise_move_up": "Move up",
   "exercise_move_down": "Move down",
   "exercise_delete_confirm": "Remove \"{name}\" from the sequence? Its history is kept.",
@@ -204,5 +204,10 @@
   "exercise_err_future": "The start time is in the future.",
   "exercise_err_time": "Please enter a valid date and time.",
   "exercise_weight": "Weight in kg (optional)",
-  "exercise_err_weight": "Please enter a weight between 0 and 999 kg."
+  "exercise_err_weight": "Please enter a weight between 0 and 999 kg.",
+  "exercise_reps": "Repetitions (optional)",
+  "exercise_err_reps": "Please enter a whole number between 0 and 999 for the repetitions.",
+  "exercise_note": "Note",
+  "exercise_note_placeholder": "Instructions, thoughts or comments on this exercise. Shown only here.",
+  "exercise_err_note": "The note is too long (maximum 2000 characters)."
 }

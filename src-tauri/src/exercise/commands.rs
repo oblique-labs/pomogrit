@@ -96,6 +96,28 @@ pub fn exercise_set_weight(
     done(&app, ex.with_store(|c, _| store::set_weight(c, id, weight_kg)))
 }
 
+/// Set or (`None`) remove the number of repetitions of an exercise.
+#[tauri::command]
+pub fn exercise_set_reps(
+    id: i64,
+    reps: Option<u32>,
+    ex: Exercises,
+    app: AppHandle,
+) -> Result<(), String> {
+    done(&app, ex.with_store(|c, _| store::set_reps(c, id, reps)))
+}
+
+/// Set the note of an exercise; an empty text removes it.
+#[tauri::command]
+pub fn exercise_set_note(
+    id: i64,
+    note: String,
+    ex: Exercises,
+    app: AppHandle,
+) -> Result<(), String> {
+    done(&app, ex.with_store(|c, _| store::set_note(c, id, &note)))
+}
+
 #[tauri::command]
 pub fn exercise_delete(id: i64, ex: Exercises, app: AppHandle) -> Result<(), String> {
     done(&app, ex.with_store(|c, now| store::delete(c, id, now)))

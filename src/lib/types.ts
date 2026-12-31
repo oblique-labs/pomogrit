@@ -125,6 +125,7 @@ export interface ExerciseState {
   exercise_id: number | null;
   name: string; // the running exercise, or the next one
   weight_kg: number | null;
+  reps: number | null;
   number: number; // 1-based position in the sequence
   total: number;
   due: boolean; // a break has begun and its exercise is still to be done
@@ -136,13 +137,16 @@ export interface Exercise {
   id: number;
   name: string;
   weight_kg: number | null;
+  reps: number | null;
+  note: string | null; // shown only in Settings
 }
 
 export interface ExerciseWeekRow {
   exercise_id: number;
   name: string;
   archived: boolean;
-  weight_kg: number | null; // in use, or for past weeks the last one logged
+  weight_kg: number | null; // weight and reps in use, or for past weeks the last ones logged
+  reps: number | null;
   counts: number[]; // 7 entries, Monday first
 }
 
@@ -158,6 +162,7 @@ export interface ExerciseBout {
   time: string; // local "HH:MM"
   duration_secs: number;
   weight_kg: number | null;
+  reps: number | null;
 }
 
 export interface ExerciseTotal {
@@ -171,6 +176,7 @@ export interface ExerciseTotal {
 export interface ExerciseEntryInput {
   exercise_id: number;
   weight_kg: number | null;
+  reps: number | null;
   date: string; // local "YYYY-MM-DD"
   time: string; // local "HH:MM"
   duration_secs: number;

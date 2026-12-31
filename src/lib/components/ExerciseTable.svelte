@@ -1,8 +1,8 @@
 <script lang="ts">
   // Weekly workout table: exercises × weekdays, one color per day.
   // `mini` is the version for the main window: smaller and read-only.
-  import type { ExerciseWeek, ExerciseWeekRow } from '$lib/types';
-  import { dayColor, formatWeight, parseDay } from '$lib/utils/exercise';
+  import type { ExerciseWeek } from '$lib/types';
+  import { dayColor, nameWithLoad, parseDay } from '$lib/utils/exercise';
   import * as m from '$paraglide/messages.js';
   import { getLocale } from '$paraglide/runtime.js';
   import TallyMarks from './TallyMarks.svelte';
@@ -21,8 +21,6 @@
   const dayTotals = $derived(
     week.days.map((_, i) => week.rows.reduce((sum, r) => sum + r.counts[i], 0))
   );
-  const label = (row: ExerciseWeekRow) =>
-    row.weight_kg === null ? row.name : `${row.name} (${formatWeight(row.weight_kg)})`;
   const sum = (counts: number[]) => counts.reduce((a, b) => a + b, 0);
 </script>
 
@@ -41,7 +39,7 @@
   <tbody>
     {#each week.rows as row (row.exercise_id)}
       <tr class:archived={row.archived}>
-        <th scope="row" title={label(row)}>{label(row)}</th>
+        <th scope="row" title={nameWithLoad(row)}>{nameWithLoad(row)}</th>
         {#each row.counts as count, i}
           <td class:today={week.days[i] === week.today}>
             {#if count > 0 && mini}
@@ -105,7 +103,7 @@
   }
 
   th:first-child {
-    width: 28%;
+    width: 32%;
     text-align: left;
     font-weight: 500;
     overflow: hidden;
@@ -170,6 +168,6 @@
   }
 
   .mini th:first-child {
-    width: 138px;
+    width: 164px;
   }
 </style>

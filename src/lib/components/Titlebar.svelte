@@ -55,7 +55,7 @@
       url: '/settings',
       title: 'PomoGrit — Settings',
       ...initialSize('settings', 720, 760),
-      minWidth: 600,
+      minWidth: 640,
       minHeight: 400,
       // On macOS: native decorations + overlay titlebar for rounded corners and
       // traffic light buttons. On other platforms: custom decorations-free window.

@@ -14,10 +14,12 @@
   import {
     exerciseError,
     formatClock,
-    formatWeight,
+    formatLoad,
     parseClock,
     parseDay,
+    parseReps,
     parseWeight,
+    repsText,
     weightText,
   } from '$lib/utils/exercise';
   import * as m from '$paraglide/messages.js';
@@ -31,6 +33,7 @@
     exercise_id: number;
     date: string;
     time: string;
+    reps: string;
     weight: string;
     duration: string;
   }
@@ -61,7 +64,8 @@
       !!draft.date &&
       !!draft.time &&
       parseClock(draft.duration) !== null &&
-      parseWeight(draft.weight) !== undefined
+      parseWeight(draft.weight) !== undefined &&
+      parseReps(draft.reps) !== undefined
   );
 
   async function load() {
@@ -77,7 +81,13 @@
         ...active,
         ...done
           .filter((t) => !active.some((e) => e.id === t.exercise_id))
-          .map((t) => ({ id: t.exercise_id, name: t.name, weight_kg: null })),
+          .map((t) => ({
+            id: t.exercise_id,
+            name: t.name,
+            weight_kg: null,
+            reps: null,
+            note: null,
+          })),
       ];
       loadError = '';
     } catch (e) {
@@ -97,9 +107,11 @@
     load();
   }
 
-  /** Suggest the current weight when another exercise is chosen. */
-  function suggestWeight(d: Draft) {
-    d.weight = weightText(exercises.find((e) => e.id === d.exercise_id)?.weight_kg ?? null);
+  /** Suggest the current repetitions and weight when another exercise is chosen. */
+  function suggestLoad(d: Draft) {
+    const ex = exercises.find((e) => e.id === d.exercise_id);
+    d.reps = repsText(ex?.reps ?? null);
+    d.weight = weightText(ex?.weight_kg ?? null);
   }
 
   function add() {
@@ -111,10 +123,11 @@
       exercise_id: filter ?? exercises[0].id,
       date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
       time: `${pad(now.getHours())}:${pad(now.getMinutes())}`,
+      reps: '',
       weight: '',
       duration: '1:00',
     };
-    suggestWeight(draft);
+    suggestLoad(draft);
   }
 
   function edit(e: ExerciseLogEntry) {
@@ -124,6 +137,7 @@
       exercise_id: e.exercise_id,
       date: e.date,
       time: e.time,
+      reps: repsText(e.reps),
       weight: weightText(e.weight_kg),
       duration: formatClock(e.duration_secs),
     };
@@ -133,7 +147,8 @@
     event.preventDefault();
     const secs = draft && parseClock(draft.duration);
     const weight_kg = draft && parseWeight(draft.weight);
-    if (!draft || !secs || weight_kg === undefined) return;
+    const reps = draft && parseReps(draft.reps);
+    if (!draft || !secs || weight_kg === undefined || reps === undefined) return;
     const { id, exercise_id, date, time } = draft;
     try {
       await exerciseSaveEntry(id, {
@@ -142,6 +157,7 @@
         time,
         duration_secs: secs,
         weight_kg,
+        reps,
       });
       close();
     } catch (e) {
@@ -181,20 +197,34 @@
     <input type="time" bind:value={d.time} aria-label={m.history_time()} />
     <select
       bind:value={d.exercise_id}
-      onchange={() => suggestWeight(d)}
+      onchange={() => suggestLoad(d)}
       aria-label={m.history_exercise()}
     >
       {#each exercises as ex (ex.id)}<option value={ex.id}>{ex.name}</option>{/each}
     </select>
-    <input
-      class="number"
-      bind:value={d.weight}
-      class:invalid={parseWeight(d.weight) === undefined}
-      inputmode="decimal"
-      placeholder="kg"
-      title={m.exercise_weight()}
-      aria-label={m.exercise_weight()}
-    />
+    <span class="load">
+      <input
+        class="number"
+        bind:value={d.reps}
+        class:invalid={parseReps(d.reps) === undefined}
+        inputmode="numeric"
+        maxlength="3"
+        placeholder="–"
+        title={m.exercise_reps()}
+        aria-label={m.exercise_reps()}
+      />
+      ×
+      <input
+        class="number"
+        bind:value={d.weight}
+        class:invalid={parseWeight(d.weight) === undefined}
+        inputmode="decimal"
+        maxlength="6"
+        placeholder="kg"
+        title={m.exercise_weight()}
+        aria-label={m.exercise_weight()}
+      />
+    </span>
     <input
       class="number"
       bind:value={d.duration}
@@ -257,7 +287,7 @@
             </span>
           {:else}
             <span class="name" title={e.name}>{e.name}</span>
-            <span class="number muted">{formatWeight(e.weight_kg)}</span>
+            <span class="number muted">{formatLoad(e)}</span>
             <span class="number">{formatClock(e.duration_secs)}</span>
             <span class="actions">
               <button class="text" onclick={() => edit(e)}>{m.exercise_edit()}</button>
@@ -347,7 +377,7 @@
 
   .row {
     display: grid;
-    grid-template-columns: 130px 86px minmax(0, 1fr) 68px 68px 150px;
+    grid-template-columns: 130px 86px minmax(0, 1fr) 112px 68px 150px;
     align-items: center;
     gap: 10px;
     min-height: 34px;
@@ -360,6 +390,16 @@
 
   .wide {
     grid-column: span 3;
+  }
+
+  .load {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .load input:first-child {
+    flex: 0 0 38px;
   }
 
   .number {

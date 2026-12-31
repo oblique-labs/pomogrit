@@ -38,9 +38,13 @@ PomoGrit starts with three placeholders: Exercise One, Exercise Two and Exercise
 
 The sequence advances with every logged or skipped exercise, carries over from day to day, and restarts at number 1 every Monday.
 
-## Weights
+## Repetitions and weights
 
-For exercises with a weight, enter it in kg next to the name in **Settings → Exercises**, for example 16. It is shown with the exercise and saved with every logged entry, so earlier entries keep the weight you used at the time.
+In **Settings → Exercises**, you can enter the number of repetitions (×) and the weight in kg next to each name. Both are optional. They are shown with the exercise, for example "Squats (12 × 10 kg)", and saved with every logged entry, so earlier entries keep the values you used at the time.
+
+## Notes
+
+To keep instructions or comments for an exercise, click the note symbol in its row in **Settings → Exercises**. Notes are saved as you type and appear only there.
 
 ## Weekly table
 
@@ -50,17 +54,17 @@ The table can also be shown in the main window: **Settings → Exercises → Sho
 
 ## History
 
-**Statistics → History** lists every logged exercise, newest first. Click **Edit** to change the exercise, date, time, weight or duration of an entry, **Delete** to remove it, or **Add entry** to log something you forgot. The graph above the list shows the exercise time of the last 12 weeks. Both can be limited to one exercise.
+**Statistics → History** lists every logged exercise, newest first. Click **Edit** to change the exercise, date, time, repetitions, weight or duration of an entry, **Delete** to remove it, or **Add entry** to log something you forgot. The graph above the list shows the exercise time of the last 12 weeks. Both can be limited to one exercise.
 
 ## Your data
 
 The complete exercise history is one SQLite file, `pomogrit-exercises.db`. By default it is in the folder `PomoGrit` in your user directory. **Settings → Exercises → Storage location** moves it elsewhere. To back it up, copy the file.
 
-| Table          | Contents                                                                                        |
-| -------------- | ----------------------------------------------------------------------------------------------- |
-| `exercises`    | `id`, `name`, `position`, `archived`, `weight_kg`                                               |
-| `exercise_log` | `exercise_id`, `exercise_name`, `started_at` (Unix time, seconds), `duration_secs`, `weight_kg` |
-| `state`        | position in the sequence                                                                        |
+| Table          | Contents                                                                                                |
+| -------------- | ------------------------------------------------------------------------------------------------------- |
+| `exercises`    | `id`, `name`, `position`, `archived`, `weight_kg`, `reps`, `note`                                       |
+| `exercise_log` | `exercise_id`, `exercise_name`, `started_at` (Unix time, seconds), `duration_secs`, `weight_kg`, `reps` |
+| `state`        | position in the sequence                                                                                |
 
 An exercise that is running when you quit PomoGrit is not logged.
 

@@ -30,6 +30,7 @@ pub struct ExerciseState {
     pub exercise_id: Option<i64>,
     pub name: String,
     pub weight_kg: Option<f64>,
+    pub reps: Option<u32>,
     /// 1-based position in the sequence; 0 if unknown.
     pub number: u32,
     pub total: u32,
@@ -125,6 +126,7 @@ impl ExerciseManager {
             exercise_id: None,
             name: String::new(),
             weight_kg: None,
+            reps: None,
             number: 0,
             total: 0,
             due: inner.due,
@@ -140,16 +142,19 @@ impl ExerciseManager {
                 state.exercise_id = Some(next.id);
                 state.name = next.name;
                 state.weight_kg = next.weight_kg;
+                state.reps = next.reps;
                 if let Some(bout) = &inner.bout {
                     state.exercise_id = Some(bout.exercise.id);
                     state.name = bout.exercise.name.clone();
                     state.weight_kg = bout.exercise.weight_kg;
+                    state.reps = bout.exercise.reps;
                 }
                 if let Some(i) = list.iter().position(|e| Some(e.id) == state.exercise_id) {
                     state.number = i as u32 + 1;
                     // Pick up changes made while the bout is running.
                     state.name = list[i].name.clone();
                     state.weight_kg = list[i].weight_kg;
+                    state.reps = list[i].reps;
                 }
             }
             Err(e) => {
@@ -157,6 +162,7 @@ impl ExerciseManager {
                 if let Some(bout) = &inner.bout {
                     state.name = bout.exercise.name.clone();
                     state.weight_kg = bout.exercise.weight_kg;
+                    state.reps = bout.exercise.reps;
                 }
             }
         }

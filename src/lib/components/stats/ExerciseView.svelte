@@ -15,7 +15,7 @@
     exerciseError,
     formatClock,
     formatDuration,
-    formatWeight,
+    formatLoad,
     parseClock,
     parseDay,
   } from '$lib/utils/exercise';
@@ -170,7 +170,7 @@
               >
             {:else}
               <span class="grow"
-                >{[formatDuration(bout.duration_secs), formatWeight(bout.weight_kg)]
+                >{[formatDuration(bout.duration_secs), formatLoad(bout)]
                   .filter(Boolean)
                   .join(' · ')}</span
               >

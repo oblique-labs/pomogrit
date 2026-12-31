@@ -1,3 +1,8 @@
+## [v1.2.0] - 2026-12-31
+
+- Optional number of repetitions for each exercise, saved with every logged entry and shown with the weight, for example "Squats (12 × 10 kg)"
+- Optional note for each exercise, shown only in Settings
+
 ## [v1.1.1] - 2026-12-27
 
 - The app icon has a transparent background and is slightly larger

@@ -423,6 +423,8 @@ pub fn run() {
             exercise::commands::exercise_add,
             exercise::commands::exercise_rename,
             exercise::commands::exercise_set_weight,
+            exercise::commands::exercise_set_reps,
+            exercise::commands::exercise_set_note,
             exercise::commands::exercise_delete,
             exercise::commands::exercise_reorder,
             exercise::commands::exercise_week,

@@ -168,7 +168,7 @@
   "exercise_cancel": "Cancelar",
   "exercise_delete_bout_confirm": "¿Eliminar esta entrada?",
   "exercise_group_list": "Secuencia ({n} ejercicios)",
-  "exercise_list_note": "Un ejercicio por descanso, de arriba abajo. Cada lunes se empieza de nuevo por el número 1. El peso en kg es opcional.",
+  "exercise_list_note": "Un ejercicio por descanso, de arriba abajo. Cada lunes se empieza de nuevo por el número 1. Las repeticiones (×) y el peso en kg son opcionales.",
   "exercise_move_up": "Subir",
   "exercise_move_down": "Bajar",
   "exercise_delete_confirm": "¿Quitar «{name}» de la secuencia? Su historial se conserva.",
@@ -204,5 +204,10 @@
   "exercise_err_future": "La hora de inicio está en el futuro.",
   "exercise_err_time": "Introduce una fecha y una hora válidas.",
   "exercise_weight": "Peso en kg (opcional)",
-  "exercise_err_weight": "Introduce un peso entre 0 y 999 kg."
+  "exercise_err_weight": "Introduce un peso entre 0 y 999 kg.",
+  "exercise_reps": "Repeticiones (opcional)",
+  "exercise_err_reps": "Introduce un número entero entre 0 y 999 para las repeticiones.",
+  "exercise_note": "Nota",
+  "exercise_note_placeholder": "Instrucciones, ideas o comentarios sobre este ejercicio. Solo se muestra aquí.",
+  "exercise_err_note": "La nota es demasiado larga (máximo 2000 caracteres)."
 }
